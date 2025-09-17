@@ -1,0 +1,48 @@
+<div class="login-container">
+  <div class="login-box">
+    <!-- Website name -->
+    <h1 class="site-title">ZigmaBanking</h1>
+    <h2>Login</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Username Field -->
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          formControlName="username"
+          placeholder="Enter username"
+        />
+        <div *ngIf="submitted && f['username'].errors" class="error">
+          Username is required
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="Enter password"
+        />
+        <div *ngIf="submitted && f['password'].errors" class="error">
+          Password is required
+        </div>
+      </div>
+
+      <!-- Register Link -->
+      <div class="register-link">
+        <a routerLink="/register">New Register?</a>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit">Login</button>
+
+      <!-- Message after login attempt -->
+      <p class="error" *ngIf="message">{{ message }}</p>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+/* Full page background */
+.login-container {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ height: 100vh;
+ background: linear-gradient(135deg, #0077b6, #00b4d8);
+ font-family: Arial, sans-serif;
+}
+/* Login box */
+.login-box {
+ background: #fff;
+ padding: 30px 40px;
+ border-radius: 12px;
+ box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+ width: 350px;
+ text-align: center;
+}
+/* Website title */
+.site-title {
+ font-size: 26px;
+ font-weight: bold;
+ color: #023e8a;
+ margin-bottom: 10px;
+}
+/* Heading */
+.login-box h2 {
+ margin-bottom: 20px;
+ color: #0077b6;
+}
+/* Input fields */
+.form-group {
+ text-align: left;
+ margin-bottom: 15px;
+}
+label {
+ display: block;
+ margin-bottom: 6px;
+ font-weight: bold;
+ color: #333;
+}
+input {
+ width: 100%;
+ padding: 10px;
+ border-radius: 6px;
+ border: 1px solid #ccc;
+ outline: none;
+ transition: border-color 0.3s;
+}
+input:focus {
+ border-color: #0077b6;
+}
+/* New Register link */
+.register-link {
+ text-align: right;
+ margin-bottom: 15px;
+}
+.register-link a {
+ font-size: 14px;
+ color: #0077b6;
+ text-decoration: none;
+ font-weight: bold;
+}
+.register-link a:hover {
+ text-decoration: underline;
+}
+/* Button */
+button {
+ width: 100%;
+ padding: 12px;
+ border: none;
+ border-radius: 6px;
+ background: #0077b6;
+ color: white;
+ font-size: 16px;
+ font-weight: bold;
+ cursor: pointer;
+ transition: background 0.3s;
+}
+button:hover {
+ background: #023e8a;
+}
+/* Error messages */
+.error {
+ color: #b00020;
+ font-size: 13px;
+ margin-top: 5px;
+ text-align: left;
+}
