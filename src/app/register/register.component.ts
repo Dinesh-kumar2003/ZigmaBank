@@ -13,12 +13,17 @@ export class RegisterComponent {
   submitted = false;
   message = '';
 
-  constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) {
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {
     this.registerForm = this.fb.group({
-      fullname: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
       username: ['', Validators.required],
-      password: ['', [Validators.required, Validators.minLength(6)]]
+      email: ['', [Validators.required, Validators.email]],
+      phone: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]], 
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      transactionPassword: ['', [Validators.required, Validators.minLength(6)]]
     });
   }
 
@@ -30,23 +35,25 @@ export class RegisterComponent {
     this.submitted = true;
 
     if (this.registerForm.invalid) {
-      this.message = 'Please fill all required fields!';
+      this.message = 'Please fill all required fields correctly!';
       return;
     }
 
     const registerData = this.registerForm.value;
 
+    console.log('Register Payload:', registerData); 
+
     this.authService.register(registerData).subscribe({
       next: (response) => {
         this.message = 'Registration successful 🎉';
-        console.log('Register response:', response);
+        alert('Registered successfully! Please login now.');
 
-        // Redirect to login page after successful registration
+        
         this.router.navigate(['/login']);
       },
-      error: (error) => {
+      error: (err) => {
+        console.error('Registration Error:', err);
         this.message = 'Registration failed ❌';
-        console.error('Register error:', error);
       }
     });
   }

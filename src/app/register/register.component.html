@@ -1,47 +1,79 @@
 <div class="register-container">
-<div class="register-box">
-<h1 class="site-title">ZigmaBanking</h1>
-<h2>Register</h2>
-<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-<div class="form-group">
-<label for="fullname">Full Name</label>
-<input type="text" id="fullname" formControlName="fullname" placeholder="Enter full name" />
-<div *ngIf="submitted && f['fullname'].errors" class="error">
+  <div class="register-box">
+    <h1 class="site-title">ZigmaBanking</h1>
+    <h2>Register</h2>
 
-          Full name is required
-</div>
-</div>
-<div class="form-group">
-<label for="email">Email</label>
-<input type="email" id="email" formControlName="email" placeholder="Enter email" />
-<div *ngIf="submitted && f['email'].errors" class="error">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
 
-          Valid email is required
-</div>
-</div>
-<div class="form-group">
-<label for="username">Username</label>
-<input type="text" id="username" formControlName="username" placeholder="Choose a username" />
-<div *ngIf="submitted && f['username'].errors" class="error">
-
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input 
+          type="text" 
+          id="username" 
+          formControlName="username" 
+          placeholder="Choose a username" />
+        <div *ngIf="submitted && f['username'].errors" class="error">
           Username is required
-</div>
-</div>
-<div class="form-group">
-<label for="password">Password</label>
-<input type="password" id="password" formControlName="password" placeholder="Create password" />
-<div *ngIf="submitted && f['password'].errors" class="error">
+        </div>
+      </div>
 
-          Password is required (min 6 chars)
-</div>
-</div>
-<button type="submit">Register</button>
-<p class="back-to-login">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email" 
+          placeholder="Enter email" />
+        <div *ngIf="submitted && f['email'].errors" class="error">
+          Valid email is required
+        </div>
+      </div>
 
-        Already have an account? <a routerLink="/login">Login</a>
-</p>
-</form>
-<p class="message" *ngIf="message">{{ message }}</p>
+   
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input 
+          type="text" 
+          id="phone" 
+          formControlName="phone" 
+          placeholder="Enter phone number" />
+        <div *ngIf="submitted && f['phone'].errors" class="error">
+          Phone number is required
+        </div>
+      </div>
+
+     
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          formControlName="password" 
+          placeholder="Create password" />
+        <div *ngIf="submitted && f['password'].errors" class="error">
+          Password is required (min 6 characters)
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="transactionPassword">Transaction Password</label>
+        <input 
+          type="password" 
+          id="transactionPassword" 
+          formControlName="transactionPassword" 
+          placeholder="Enter transaction password" />
+        <div *ngIf="submitted && f['transactionPassword'].errors" class="error">
+          Transaction password is required
+        </div>
+      </div>
+
+      <button type="submit">Register</button>
+
+      <p class="back-to-login">
+        Already have an account? 
+        <a routerLink="/login">Login</a>
+      </p>
+      <p class="message" *ngIf="message">{{ message }}</p>
+    </form>
+  </div>
 </div>
-</div>
- 

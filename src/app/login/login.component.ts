@@ -13,13 +13,19 @@ export class LoginComponent {
   submitted = false;
   message = '';
 
-  constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) {
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {
+   
     this.loginForm = this.fb.group({
       username: ['', Validators.required],
       password: ['', Validators.required]
     });
   }
 
+ 
   get f() {
     return this.loginForm.controls;
   }
@@ -27,6 +33,7 @@ export class LoginComponent {
   onSubmit() {
     this.submitted = true;
 
+    
     if (this.loginForm.invalid) {
       this.message = 'Please fill all required fields!';
       return;
@@ -34,22 +41,24 @@ export class LoginComponent {
 
     const credentials = this.loginForm.value;
 
+  
     this.authService.login(credentials).subscribe({
-      next: (response) => {
+      next: (response: any) => {
         this.message = 'Login successful 🎉';
-        console.log('Login response:', response);
+        console.log('Login Response:', response);
 
-        // ✅ Save token
+        
         if (response.token) {
           this.authService.saveToken(response.token);
         }
 
-        // Redirect to dashboard or protected page
-        this.router.navigate(['/dashboard']);
+        alert('Login Successful! Redirecting to your dashboard...');
+
+        
+        this.router.navigate(['/home']);
       },
-      error: (error) => {
-        this.message = 'Login failed ❌';
-        console.error('Login error:', error);
+      error: () => {
+        this.message = 'Login failed ';
       }
     });
   }

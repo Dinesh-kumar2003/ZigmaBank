@@ -5,12 +5,13 @@ import { AppRoutingModule } from './app-routing.module';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { JwtModule } from '@auth0/angular-jwt';
 
+
 import { AppComponent } from './app.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 import { JwtInterceptor } from './services/jwt.interceptor';
+import { DashboardComponent } from './dashboard/dashboard.component';
 
-// Function to get token from localStorage
 export function tokenGetter() {
   return localStorage.getItem('token');
 }
@@ -19,7 +20,8 @@ export function tokenGetter() {
   declarations: [
     AppComponent,
     LoginComponent,
-    RegisterComponent
+    RegisterComponent,
+    DashboardComponent
   ],
   imports: [
     BrowserModule,
@@ -30,10 +32,10 @@ export function tokenGetter() {
     JwtModule.forRoot({
       config: {
         tokenGetter: tokenGetter,
-        allowedDomains: ['localhost:5001'], // Replace with your backend URL & port
+        allowedDomains: ['localhost:5001'],
         disallowedRoutes: [
-          'http://localhost:7073/api/auth/login',
-          'http://localhost:7073/api/auth/register'
+          'http://localhost:5001/api/auth/login',
+          'http://localhost:5001/api/auth/register'
         ]
       }
     })
